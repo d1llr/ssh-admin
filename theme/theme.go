@@ -49,7 +49,9 @@ func (SSHTheme) Color(name fyne.ThemeColorName, variant fyne.ThemeVariant) color
 		return color.NRGBA{R: 0x00, G: 0x00, B: 0x00, A: 0x00}
 	case theme.ColorNameInputBorder:
 		// можно сделать прозрачным, чтобы рамка не рисовалась
-		return color.NRGBA{0, 0, 0, 0}
+		return color.NRGBA{R: 0x00, G: 0x00, B: 0x00, A: 0x00}
+	case theme.ColorNameFocus:
+		return color.NRGBA{R: 0x00, G: 0x00, B: 0x00, A: 0x00}
 	}
 
 	return theme.DefaultTheme().Color(name, variant)
