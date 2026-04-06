@@ -20,6 +20,15 @@ func NewPrimaryButton(label string, tapped func()) *PrimaryButton {
 	return b
 }
 
+func NewPrimaryButtonWithSize(label string, tapped func(), prop fyne.Size) *PrimaryButton {
+	b := &PrimaryButton{}
+	b.ExtendBaseWidget(b)
+	b.Text = label
+	b.OnTapped = tapped
+	b.Resize(prop)
+	return b
+}
+
 type primaryButtonRenderer struct {
 	btn   *PrimaryButton
 	bg    *canvas.Rectangle
@@ -56,20 +65,21 @@ func (r *primaryButtonRenderer) MinSize() fyne.Size {
 	ls := r.label.MinSize()
 
 	// горизонталь: по 16 слева/справа
-	width := ls.Width + 16*2
+	OuterWidth := ls.Width + 16*2
 
 	// вертикаль: высота текста + 10+10, но не меньше 40
-	height := ls.Height + 10*2
-	if height < 40 {
-		height = 40
-	}
+	OuterHeight := ls.Height
 
-	return fyne.NewSize(width, height)
+	return fyne.NewSize(OuterWidth, OuterHeight)
 }
 
 func (r *primaryButtonRenderer) Refresh() {
 	r.label.Text = r.btn.Text
 	r.label.Refresh()
+}
+
+func (b *PrimaryButton) Resize(size fyne.Size) {
+	b.BaseWidget.Resize(size) // Вызывает базовый Resize и layout рендерера
 }
 
 func (r *primaryButtonRenderer) BackgroundColor() color.Color { return color.Transparent }
